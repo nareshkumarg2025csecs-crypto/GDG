@@ -11,7 +11,7 @@ export interface SEOProps {
   schema?: Record<string, any> | Array<Record<string, any>>;
 }
 
-const DEFAULT_TITLE = 'Google Developer Groups on Campus | REC';
+const DEFAULT_TITLE = 'GDG on Campus REC | Google Developer Groups';
 const DEFAULT_DESCRIPTION =
   'Official website for Google Developer Groups on Campus at Rajalakshmi Engineering College (REC). Discover upcoming workshops, hackathons, speaker sessions, and tech resources.';
 const DEFAULT_IMAGE = 'https://www.gdgrec.dev/icons/icon-512x512.png';

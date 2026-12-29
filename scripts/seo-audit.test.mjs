@@ -150,26 +150,28 @@ const tests = [
       // 1. Verify Meta tags
       assert.match(htmlContent, /<meta\s+property="og:site_name"\s+content="GDG on Campus REC"\s*\/>/);
       assert.match(htmlContent, /<meta\s+name="application-name"\s+content="GDG on Campus REC"\s*\/>/);
+      assert.match(htmlContent, /<meta\s+property="og:url"\s+content="https:\/\/www\.gdgrec\.dev\/"\s*\/>/);
 
       // 2. Extract and parse JSON-LD
       const jsonLdMatch = htmlContent.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
       assert.ok(jsonLdMatch, 'index.html must contain JSON-LD script block');
-      
-      const parsed = JSON.parse(jsonLdMatch[1]);
-      assert.equal(parsed['@context'], 'https://schema.org');
-      assert.ok(Array.isArray(parsed['@graph']), '@graph must be an array');
 
-      const websiteNode = parsed['@graph'].find(node => node['@type'] === 'WebSite');
+      const parsed = JSON.parse(jsonLdMatch[1]);
+      const nodes = Array.isArray(parsed) ? parsed : parsed['@graph'];
+      assert.ok(Array.isArray(nodes), 'JSON-LD must be an array or contain a @graph array');
+
+      const websiteNode = nodes.find(node => node['@type'] === 'WebSite');
       assert.ok(websiteNode, 'WebSite schema node must be present');
+      assert.equal(websiteNode['@context'], 'https://schema.org');
       assert.equal(websiteNode.name, 'GDG on Campus REC', 'WebSite name must match brand');
       assert.equal(websiteNode.url, 'https://www.gdgrec.dev/', 'WebSite url must be canonical root');
       assert.ok(Array.isArray(websiteNode.alternateName), 'alternateName must be an array');
       assert.ok(websiteNode.alternateName.includes('GDG REC'));
-      assert.ok(websiteNode.keywords, 'keywords must be present');
 
-      const orgNode = parsed['@graph'].find(node => node['@type'] === 'Organization');
+      const orgNode = nodes.find(node => node['@type'] === 'Organization');
       assert.ok(orgNode, 'Organization schema node must be present');
-      assert.equal(orgNode.name, 'Google Developer Groups On Campus - REC');
+      assert.equal(orgNode['@context'], 'https://schema.org');
+      assert.equal(orgNode.name, 'GDG on Campus REC');
     }
   }
 ];

@@ -62,7 +62,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background text-foreground overflow-x-hidden selection:bg-google-blue/30">
       <SEO
-        title="Google Developer Groups on Campus | REC"
+        title="GDG on Campus REC | Google Developer Groups"
         description="Official community portal for Google Developer Groups on Campus at Rajalakshmi Engineering College (REC). Discover upcoming tech workshops, hackathons, speaker sessions, and resources."
         keywords={['gdgrec', 'gdg rec', 'gdg on campus rec', 'GDG Rajalakshmi Engineering College', 'Google Developer Groups Rajalakshmi Engineering College', 'GDG REC', 'student developers']}
         canonical="https://www.gdgrec.dev/"
